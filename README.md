@@ -23,6 +23,19 @@ When running multiple AI coding & agent subscriptions in parallel, checking quot
 - **Daily Focus & Dev Streak** — Lightweight 3-item daily focus checklist with coding streak and today's commit/token summary.
 - **Multi-Machine Bot Activity (Optional)** — Reads local OpenMausBot running status and optionally monitors a second machine over Tailscale HTTPS (`scripts/maus-status-relay.py`).
 
+## Comparison
+
+| Feature | **AgyQuotaBar** | CodexBar | Raw CLI (`agy` / `codex`) |
+|---|:---:|:---:|:---:|
+| **Multiple isolated Antigravity (AGY / Gemini) accounts** | ✅ Unlimited (`--gemini_dir`) | ❌ | Manual env switching |
+| **Zero macOS Keychain popup spam** | ✅ File-backed token storage | — | ❌ |
+| **Codex (GPT Plus) 5h & Weekly quota** | ✅ | ✅ | Manual CLI check |
+| **Grok (SuperGrok) Weekly quota** | ✅ | ✅ | Manual CLI check |
+| **Combined Gemini + Codex + Grok Token & API Cost** | ✅ (Today / 7d / 15d / 30d) | ❌ | ❌ |
+| **Low-quota macOS alerts (20% / 5%)** | ✅ | ✅ | ❌ |
+| **Native macOS SwiftUI (zero Electron)** | ✅ | ✅ | CLI only |
+| **Tailscale remote machine agent monitor** | ✅ | ❌ | ❌ |
+
 ---
 
 ## Requirements
@@ -36,7 +49,13 @@ When running multiple AI coding & agent subscriptions in parallel, checking quot
 
 ## Quick Start
 
-### 1. Build & Package `.app`
+### Option A: Download Prebuilt `.app` (Fastest)
+
+1. Download the latest `AgyQuotaBar-v*.zip` from [**GitHub Releases**](https://github.com/yuheng-66/agy-quota-bar/releases/latest).
+2. Unzip and drag `AgyQuotaBar.app` into `/Applications`.
+3. Launch `AgyQuotaBar.app` (on first run of an unsigned build, right-click → **Open**, or run `xattr -cr /Applications/AgyQuotaBar.app`).
+
+### Option B: Build from Source
 
 ```bash
 git clone https://github.com/yuheng-66/agy-quota-bar.git

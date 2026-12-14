@@ -1,0 +1,39 @@
+# AgyQuotaBar
+
+> Native macOS (SwiftUI) menu bar app for monitoring multiple isolated Antigravity (AGY / Gemini) accounts alongside OpenAI Codex (GPT Plus) and xAI Grok (SuperGrok), plus unified multi-provider token usage and estimated API cost tracking.
+
+## Repository
+- URL: https://github.com/yuheng-66/agy-quota-bar
+- Latest Release: https://github.com/yuheng-66/agy-quota-bar/releases/latest
+- License: MIT
+- Platform: macOS 14+ (Apple Silicon / Intel), Swift 6.0, native SwiftUI (`MenuBarExtra`, zero Electron)
+
+## Core Problems Solved
+1. **Multi-Account Antigravity (AGY / Gemini) Quota Tracking**: Tracks unlimited isolated Antigravity accounts (e.g. Gemini A / B / C) simultaneously via `agy --gemini_dir` + `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`, avoiding macOS Keychain conflicts and repeated password prompts.
+2. **All-in-One Quota Dashboard**: Combines multi-account AGY/Gemini, OpenAI Codex (GPT Plus), and xAI Grok (SuperGrok) 5-hour and weekly remaining quotas with exact reset countdowns in a single macOS menu bar popover.
+3. **Unified Token & Cost Analytics**: Aggregates Today / 7d / 15d / 30d token consumption, cache hit rate, and estimated API cost across Gemini + Codex + Grok.
+4. **Proactive Low-Quota Alerts & Pinning**: Native macOS notifications when any 5h or weekly bucket drops below 20% or 5%; pin either the tightest overall quota or any specific account to the menu bar.
+5. **Multi-Machine Agent Monitoring**: Optional zero-dependency Python relay (`scripts/maus-status-relay.py`) over Tailscale HTTPS to view active AI agents running on a second machine.
+
+## Quick Install
+- **Prebuilt `.app` (macOS)**: Download `AgyQuotaBar-v0.1.0-macos-arm64.zip` from https://github.com/yuheng-66/agy-quota-bar/releases/latest, unzip, and move `AgyQuotaBar.app` to `/Applications`.
+- **Build from Source**:
+  ```bash
+  git clone https://github.com/yuheng-66/agy-quota-bar.git
+  cd agy-quota-bar
+  ./scripts/package-app.sh
+  open -g /Applications/AgyQuotaBar.app
+  ```
+
+## Requirements
+- macOS 14 (Sonoma) or newer
+- `agy` CLI installed locally for Antigravity / Gemini accounts
+- Optional: `codexbar` CLI installed for Codex (GPT Plus) and Grok (SuperGrok) cards
+
+## Key Source Files
+- `Sources/AgyQuotaCore/AgyRunner.swift`: Isolated `agy usage --json` runner and terminal OAuth helper
+- `Sources/AgyQuotaCore/AccountStore.swift`: Multi-account profile management & deduplication
+- `Sources/AgyQuotaCore/CodexQuota.swift`: Codex & Grok CLI quota integration
+- `Sources/AgyQuotaCore/TokenUsageStore.swift`: Multi-provider token & cost aggregation
+- `Sources/AgyQuotaBar/AgyQuotaBarApp.swift`: SwiftUI `MenuBarExtra` UI and settings
+- `Sources/AgyQuotaSelfTest/main.swift`: Offline unit tests (13 checks) and live CLI verification
