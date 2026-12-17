@@ -10,11 +10,17 @@
   <img src="assets/demo.png" alt="AgyQuotaBar Demo — Multi-AGY, Codex, Grok & Token Usage" width="420" />
 </p>
 
+## Try the v0.2.0 menu bar
+
+1. Open the menu bar panel and select English or Traditional Chinese.
+2. Pin an account and enable **Compact Menu Bar**. Compare the percentage with the account’s short usage window. A dash means the reading is unavailable.
+3. Open the full panel to check the plan badge and reset time before switching accounts. A plan badge describes the account tier. The percentage tells you how much quota remains.
+
 ## How to read the dashboard
 
 I built this Swift app to answer one question before starting a coding session: which account has room for the next task? The app keeps Antigravity accounts separate, parses provider-specific usage reports, and shows the next reset alongside remaining quota.
 
-[Download the Apple Silicon build](https://github.com/yuheng-66/agy-quota-bar/releases/tag/v0.1.0) or [preview the dashboard](assets/demo.png). Start with one account and compare its reset time with the provider's own view before adding more.
+[Download the Apple Silicon build](https://github.com/yuheng-66/agy-quota-bar/releases/latest) or [preview the dashboard](assets/demo.png). Start with one account and compare its reset time with the provider's own view before adding more.
 
 Token-based cost estimates represent equivalent API usage. Your subscription bill may differ. The offline self-test covers parsing and aggregation. Live sign-in and notifications require separate checks on your Mac.
 
