@@ -89,7 +89,7 @@ open -g /Applications/AgyQuotaBar.app
 
 You can add as many isolated AGY accounts as you want:
 
-- **From the Menu Bar App**: Click the AgyQuotaBar icon → **`+ 新增帳號`** → enter a label → complete Google OAuth in the opened terminal/browser → click **Refresh**.
+- **From the Menu Bar App**: Click the AgyQuotaBar icon → **`+ Add Account`** → enter a label → complete Google OAuth in the opened terminal/browser → click **Refresh**.
 - **From Terminal**:
   ```bash
   ./add-account.sh "Gemini Work"
@@ -109,7 +109,7 @@ To view running OpenMausBot agents on another computer (e.g. a home Windows/Linu
    ```bash
    tailscale serve --bg --https=8443 --set-path=/agy-bot-status http://127.0.0.1:18799
    ```
-3. In AgyQuotaBar's gear menu → **Tailscale 電腦**, enter the remote host's `.ts.net` hostname.
+3. In AgyQuotaBar's gear menu → **Tailscale Machine**, enter the remote host's `.ts.net` hostname.
 
 ---
 
