@@ -2,6 +2,7 @@
 
 > **Native macOS menu bar app to monitor multiple Antigravity (AGY / Gemini) accounts alongside OpenAI Codex (GPT Plus) and xAI Grok (SuperGrok) — all in one unified dashboard.**
 
+![CI](https://github.com/yuheng-66/agy-quota-bar/actions/workflows/ci.yml/badge.svg)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)
 ![Swift 6](https://img.shields.io/badge/Swift-6.0-F05138?logo=swift&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
